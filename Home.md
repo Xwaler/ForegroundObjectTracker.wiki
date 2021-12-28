@@ -2,7 +2,7 @@
 
 ---
 ## Introduction
-This tool can be used to detect, track and predict the position, speed and acceleration of foreground objects in a video.
+This tool can be used to detect, track and predict the position, size, speed and acceleration of foreground objects in a video.
 
 It is compatible with python3 and requires the following libraries:
 - numpy
@@ -23,7 +23,7 @@ Each has its strengths so feel free to try them out.
 |       Class name        |   Optical Flow Algorithm   |                Strengths                 | Performance |                                        Notes                                         |
 |:-----------------------:|:--------------------------:|:----------------------------------------:|:-----------:|:------------------------------------------------------------------------------------:|
 | ForegroundObjectTracker |             -              |                    -                     |      -      |                                   Alias for C_SOF                                    |
-|          C_SOF          | Custom Sparse Optical Flow | Most effective for moving camera footage |   Fastest   | Enhancements over SOF for drone footage. Should perform better for any moving camera |
+|          C_SOF          | Custom Sparse Optical Flow | Most effective for moving camera footage |   Fastest   | Enhancements over SOF for drone footage, should perform better for any moving camera |
 |           SOF           |    Sparse Optical Flow     |      Base for moving camera footage      |    Fast     |                                          -                                           |
 |           DOF           |     Dense Optical Flow     | Most sensitive for static camera footage |   Slowest   |                                          -                                           |
 
@@ -39,7 +39,7 @@ N.B.: Any of the trackers can be used and replaced without changes to your workf
 ---
 ## Tracker snippets
 
-Process images from a file:
+Process images from a file
 ```python
 from ForegroundObjectTracker import ForegroundObjectTracker, DISPLAY_OVERLAY
 
@@ -48,7 +48,7 @@ tracker = ForegroundObjectTracker(display=DISPLAY_OVERLAY)
 for detections in tracker.run_from_file(footage_path='footage.mp4'):
     print(detections)
 ```
-Or from a series of frames:
+Or from a series of frames
 ```python
 from ForegroundObjectTracker import ForegroundObjectTracker, DISPLAY_OVERLAY
 
@@ -66,7 +66,7 @@ tracker.cv_cleanup()
 
 The detection class contains all the information about one detected object.
 
-This snippet shows how you can gather and further analyse the data returned from the tracker.
+This snippet shows how you can gather and further analyse the data returned from the tracker
 ```python
 from ForegroundObjectTracker import ForegroundObjectTracker, DISPLAY_OVERLAY
 
@@ -86,7 +86,7 @@ for detections in tracker.run_from_file(footage_path='footage.mp4'):
             x_, y_, w_, h_, vx_, vy_, ax_, ay_ = prediction
 ```
 
-You can selectively display some detections on a custom image too.
+You can selectively display some detections on a custom image too
 ```python
 import cv2
 from ForegroundObjectTracker import ForegroundObjectTracker, DISPLAY_NONE
@@ -99,7 +99,7 @@ def meets_condition(detection):
 
 
 for detections in tracker.run_from_file(footage_path='footage.mp4'):
-    img = tracker.frame  # or any other image that has the same size
+    img = tracker.getFrame()  # or any other image that has the same size
     for detection in detections:
         if meets_condition(detection):
             detection.draw(img, rect_color=(0, 255, 0), trajectory_color=(0, 0, 255))
