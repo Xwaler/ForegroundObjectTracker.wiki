@@ -18,7 +18,7 @@ You can install the library and it's dependencies with pip by downloading the wh
 pip install -U ForegroundObjectTracker-X.X.X-py3-none-any.whl
 ```
 
-### [Examples](./Snippets.md)
+### [Examples](Snippets)
 
 ## Inner workings
 
